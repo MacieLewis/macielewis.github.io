@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Reset Studio</title>
+
+<style>
+body {
+    background: #faf7f2;
+    font-family: Arial, sans-serif;
+    color: #493d38;
+    margin: 0;
+}
+
+nav {
+    background: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: #79535d;
+    text-decoration: none;
+}
+
+header {
+    background: #ead2d8;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 45px;
+    margin: 10px;
+}
+
+.studio {
+    max-width: 550px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d9c5ca;
+    border-radius: 10px;
+    background: #faf7f2;
+    color: #493d38;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #79535d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+button:hover {
+    background: #62434b;
+}
+
+#result {
+    display: none;
+    background: #f5e8eb;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+.task {
+    background: white;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+progress {
+    width: 100%;
+    height: 20px;
+    accent-color: #87977b;
+}
+
+#affirmation {
+    font-family: Georgia, serif;
+    font-style: italic;
+    text-align: center;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #79535d;
+}
+
+@media (max-width: 650px) {
+    .studio {
+        margin: 20px;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="scratch.html">Back to The Art of a Balanced Life</a>
+</nav>
+
+<header>
+    <h1>The Reset Studio</h1>
+    <p>A little time for you.</p>
+</header>
+
+<div class="studio">
+<div style="background: #e8eddf; padding: 15px; border-radius: 12px; text-align: center;">
+
+    <strong>My Self-Care Streak</strong>
+
+    <p id="streak">0 days</p>
+
+</div>
+    <h2>Design Your Perfect Reset</h2>
+    <p>Create a personalized self-care routine based on how you feel and what you need today.</p>
+
+    <label for="mood">How are you feeling?</label>
+    <select id="mood">
+        <option>Stressed</option>
+        <option>Tired</option>
+        <option>Unmotivated</option>
+        <option>Happy</option>
+        <option>Overwhelmed</option>
+    </select>
+
+    <label for="time">How much time do you have?</label>
+    <select id="time">
+        <option value="5">5 minutes</option>
+        <option value="15">15 minutes</option>
+        <option value="30">30 minutes</option>
+    </select>
+
+    <label for="type">What kind of self-care do you need?</label>
+    <select id="type">
+        <option>Physical</option>
+        <option>Mental</option>
+        <option>Creative</option>
+        <option>Pamper Yourself</option>
+        <option>A little of everything</option>
+    </select>
+
+    <button onclick="generateReset()">Create My Reset</button>
+
+    <div id="result">
+        <h2 id="routineTitle"></h2>
+        <p id="message"></p>
+
+        <div id="tasks"></div>
+
+        <p id="progressText">0 of 3 completed</p>
+        <progress id="progress" value="0" max="3"></progress>
+
+        <p id="affirmation"></p>
+
+        <button onclick="generateReset()">Generate Another Reset</button>
+    </div>
+
+</div>
+
+<footer>
+    Designed by Macie Lewis
+</footer>
+
+<script>
+const activities = {
+        "Pamper Yourself": [
+        "Do your skincare routine",
+        "Apply your favorite face mask",
+        "Make your favorite drink",
+        "Listen to your favorite playlist",
+        "Do your hair or makeup",
+        "Put on comfy pajamas and relax"
+    ],
+    Physical: [
+        "Do some gentle stretching",
+        "Take a relaxing walk",
+        "Practice gentle yoga",
+        "Refill your water bottle and relax",
+        "Listen to music while moving",
+        "Relax your shoulders and muscles"
+    ],
+
+    Mental: [
+        "Journal about your feelings",
+        "Practice slow, comfortable breathing",
+        "Write down things you are grateful for",
+        "Take a break from your phone",
+        "Listen to calming music",
+        "Write down your priorities for tomorrow"
+    ],
+
+    Creative: [
+        "Create a mini mood board",
+        "Sketch a new design idea",
+        "Find inspiration for a future project",
+        "Make a playlist",
+        "Design your dream room",
+        "Write down ideas for a meaningful experience"
+    ]
+};
+
+const messages = {
+    Stressed: "Give yourself permission to slow down.",
+    Tired: "Rest is a productive part of life.",
+    Unmotivated: "Small steps are still progress.",
+    Happy: "Take time to enjoy this moment.",
+    Overwhelmed: "You do not have to do everything today."
+};
+
+const affirmations = [
+    "I deserve time to take care of myself.",
+    "I am allowed to rest.",
+    "Small moments can make a big difference.",
+    "I can create a life that feels meaningful.",
+    "I am growing at my own pace.",
+    "My worth is not measured by my productivity."
+];
+
+function randomItem(array) {
+    return array[Math.floor(Math.random() * array.length)];
+}
+
+function generateReset() {
+    const mood = document.getElementById("mood").value;
+    const time = Number(document.getElementById("time").value);
+    const type = document.getElementById("type").value;
+
+    let selected = [];
+
+    if (type === "A little of everything") {
+        selected = [
+            randomItem(activities.Physical),
+            randomItem(activities.Mental),
+            randomItem(activities.Creative)
+        ];
+    } else {
+        const pool = [...activities[type]];
+
+        while (selected.length < 3) {
+            const index = Math.floor(Math.random() * pool.length);
+            selected.push(pool.splice(index, 1)[0]);
+        }
+    }
+
+    const minutes = time === 5 ? [1, 2, 2] :
+                    time === 15 ? [5, 5, 5] :
+                    [10, 10, 10];
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("routineTitle").textContent =
+        "Your " + time + "-Minute Reset";
+
+    document.getElementById("message").textContent = messages[mood];
+
+    document.getElementById("tasks").innerHTML =
+        selected.map((activity, index) =>
+            `<label class="task">
+                <input type="checkbox" onchange="updateProgress()">
+                ${activity} - ${minutes[index]} min
+            </label>`
+        ).join("");
+
+    document.getElementById("affirmation").textContent =
+        randomItem(affirmations);
+
+    updateProgress();
+}
+
+function updateProgress() {
+    const completed = document.querySelectorAll("#tasks input:checked").length;
+
+    document.getElementById("progress").value = completed;
+
+    if (completed === 3) {
+        document.getElementById("progressText").textContent = "Reset complete! You made time for yourself.";
+        updateStreak();
+    } else {
+        document.getElementById("progressText").textContent = completed + " of 3 completed";
+    }
+}
+function updateStreak() {
+    const today = new Date().toDateString();
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    const lastDay = localStorage.getItem("lastReset");
+    let streak = Number(localStorage.getItem("resetStreak") || 0);
+
+    if (lastDay !== today) {
+        streak = lastDay === yesterday.toDateString() ? streak + 1 : 1;
+        localStorage.setItem("resetStreak", streak);
+        localStorage.setItem("lastReset", today);
+    }
+
+    displayStreak();
+}
+
+function displayStreak() {
+    const lastDay = localStorage.getItem("lastReset");
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    let streak = Number(localStorage.getItem("resetStreak") || 0);
+
+    if (lastDay !== new Date().toDateString() &&
+        lastDay !== yesterday.toDateString()) {
+        streak = 0;
+    }
+
+    document.getElementById("streak").textContent =
+        streak + (streak === 1 ? " day" : " days");
+}
+
+displayStreak();
+</script>
+
+</body>
+</html>
